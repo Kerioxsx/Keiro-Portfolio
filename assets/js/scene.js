@@ -12,17 +12,17 @@ const hero = stage?.closest('.hero');
 const reduced = root.dataset.motion === 'off';
 
 const SCREENS = [
-  { src: 'tex-nyxen-space.jpg', id: 'nyxen', name: 'Nyxen', aspect: 16 / 9 },
+  { src: 'tex-nyxen-chat.jpg', id: 'nyxen', name: 'Nyxen', aspect: 16 / 9 },
   { src: 'tex-noctune-library.jpg', id: 'noctune', name: 'Noctune', aspect: 16 / 9 },
   { src: 'tex-omnihub-storage.jpg', id: 'omnihub', name: 'OmniHub', aspect: 1.6 },
   { src: 'tex-piccasso-guided.jpg', id: 'piccasso', name: 'Piccasso', aspect: 1.5 },
   { src: 'tex-mirra-dresser.jpg', id: 'mirra', name: 'Mirra', aspect: 1.6 },
-  { src: 'tex-nyxen-mods.jpg', id: 'nyxen', name: 'Nyxen', aspect: 1.6 },
+  { src: 'tex-nyxen-profile.jpg', id: 'nyxen', name: 'Nyxen', aspect: 16 / 9 },
   { src: 'tex-noctune-player.jpg', id: 'noctune', name: 'Noctune', aspect: 16 / 9 },
   { src: 'tex-omnihub-vault.jpg', id: 'omnihub', name: 'OmniHub', aspect: 1.6 },
   { src: 'tex-piccasso-studio.jpg', id: 'piccasso', name: 'Piccasso', aspect: 1.6 },
   { src: 'tex-mirra-home.jpg', id: 'mirra', name: 'Mirra', aspect: 1.6 },
-  { src: 'tex-nyxen-home.jpg', id: 'nyxen', name: 'Nyxen', aspect: 16 / 9 },
+  { src: 'tex-nyxen-social.jpg', id: 'nyxen', name: 'Nyxen', aspect: 16 / 9 },
   { src: 'tex-noctune-night.jpg', id: 'noctune', name: 'Noctune', aspect: 16 / 9 },
 ];
 

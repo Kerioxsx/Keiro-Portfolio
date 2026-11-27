@@ -228,11 +228,11 @@ html[data-motion="off"] [data-enter] > * { opacity: 1 !important; transform: non
 }
 
 /* Nyxen: main + two floating cards */
-.media-stack { padding: 6% 0 10% 0; }
+.media-stack { padding: 0 6% 18% 0; }
 .media-stack .shot-main { aspect-ratio: 16 / 9; }
-.shot-float { position: absolute; width: 42%; aspect-ratio: 16 / 9.4; border-radius: var(--r-sm); }
+.shot-float { position: absolute; width: 52%; aspect-ratio: 16 / 9.4; border-radius: var(--r-sm); }
 .shot-float-a { right: -3%; bottom: 0; }
-.shot-float-b { left: -5%; top: 0; width: 34%; aspect-ratio: 16 / 10; }
+.shot-float-b { left: -5%; top: 0; width: 36%; aspect-ratio: 16 / 9; }
 
 /* Noctune: wide + film row */
 .media-film .shot-main { aspect-ratio: 16 / 9; }
@@ -316,7 +316,7 @@ html[data-motion="off"] .tools-statement .w { color: var(--ink); }
 html[data-motion="off"] .tools-statement .w.is-key { color: var(--lime); }
 
 .tool-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); margin-top: clamp(56px, 8vh, 96px); align-items: start; }
-.tool-list { grid-column: 1 / span 8; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); border-top: 1px solid var(--line); }
+.tool-list { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr) !important; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); border-top: 1px solid var(--line); }
 .tool-list div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .tool-list dt { font-weight: 500; }
 .tool-list dd { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
@@ -338,7 +338,8 @@ html[data-motion="off"] .tools-statement .w.is-key { color: var(--lime); }
   .tool-list { grid-column: 1 / -1; }
   .side-card { grid-column: 1 / -1; }
 }
-@media (max-width: 600px) { .tool-list { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .tool-list { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 600px) { .tool-list { grid-template-columns: 1fr !important; } }
 
 /* ---------- Contact ---------- */
 .contact { min-height: 88svh; display: flex; align-items: center; padding-block: 120px; border-top: 1px solid var(--line-soft);
