@@ -262,8 +262,21 @@
     </div>
   </footer>
 
+  <audio data-music src="assets/media/on-my-mind.mp3" loop preload="auto"></audio>
+  <div class="player" data-player>
+    <button class="player-btn" type="button" data-player-toggle aria-pressed="false" aria-label="Play the music">
+      <span class="player-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <svg class="player-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>
+    </button>
+    <div class="player-text">
+      <span class="player-title">On My Mind</span>
+      <span class="player-sub">ft. Soulzpurity</span>
+    </div>
+  </div>
+
   <script type="module" src="assets/js/site.js"></script>
   <script type="module" src="assets/js/scene.js"></script>
   <script type="module" src="assets/js/wave.js"></script>
+  <script type="module" src="assets/js/music.js"></script>
 </body>
 </html>
