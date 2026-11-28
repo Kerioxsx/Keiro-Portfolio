@@ -56,7 +56,7 @@ function start() {
   tilt.add(ring);
   scene.add(tilt);
 
-  const BG = new THREE.Color('#0c0c0d');
+  const BG = new THREE.Color('#0a1b36');
   const uniformsShared = {
     uBg: { value: new THREE.Vector3(BG.r, BG.g, BG.b) },
     uFogNear: { value: 14 },
@@ -162,7 +162,7 @@ function start() {
   const dustGeo = new THREE.BufferGeometry();
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-    color: 0xd8f24b, size: 0.045, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true,
+    color: 0xcfe2ff, size: 0.045, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true,
   }));
   tilt.add(dust);
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Antonio Bologna · Apps</title>
   <meta name="description" content="Antonio Bologna builds desktop apps, 3D interfaces and the websites that ship them: Nyxen, Noctune, OmniHub, Piccasso and Mirra.">
-  <meta name="theme-color" content="#0c0c0d">
+  <meta name="theme-color" content="#06101f">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Antonio Bologna · Apps">
   <meta property="og:description" content="Desktop apps, 3D interfaces and the websites that ship them.">
@@ -24,6 +24,7 @@
   </script>
 </head>
 <body>
+  <canvas class="wave" data-wave aria-hidden="true"></canvas>
   <a class="skip" href="#work">Skip to the apps</a>
 
   <header class="nav" data-nav>
@@ -39,6 +40,7 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <time class="nav-clock" data-clock aria-hidden="true"></time>
       <a class="btn btn-ghost btn-sm" href="https://github.com/Kerioxsx" rel="me noopener" target="_blank">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         <span>GitHub</span>
@@ -60,7 +62,7 @@
         <p class="hero-pick" data-pick></p>
       </div>
       <div class="wrap hero-copy" data-enter>
-        <h1 id="hero-title">Antonio Bologna</h1>
+        <div class="hero-title"><h1 id="hero-title">Antonio Bologna</h1><span class="sticker sticker-hero" aria-hidden="true">5 apps inside</span></div>
         <p class="hero-lead">I design and build desktop apps, 3D interfaces and the sites that ship them. One of them reads a Windows drive's 1.15&nbsp;million files in 3.3&nbsp;seconds.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#work">See the apps
@@ -88,9 +90,9 @@
             <li><b>3D</b> space where voice fades with distance</li>
           </ul>
           <p class="meta">Windows 10 and 11 · 1.0 Early Access · free</p>
-          <div class="actions">
-            <a class="btn btn-solid" href="https://github.com/Kerioxsx/nyxen/releases/latest" target="_blank" rel="noopener">Download Nyxen</a>
-            <a class="btn btn-ghost" href="https://kerioxsx.github.io/nyxen/" target="_blank" rel="noopener">Visit the site</a>
+          <div class="building">
+            <span class="sticker">In building</span>
+            <span class="building-note">Not released yet.</span>
           </div>
         </div>
         <div class="media media-stack">
@@ -114,7 +116,7 @@
           </ul>
           <p class="meta">Electron · React · Node</p>
           <div class="actions">
-            <a class="btn btn-solid" href="https://github.com/Kerioxsx/noctune" target="_blank" rel="noopener">View Noctune</a>
+            <a class="btn btn-solid" href="https://kerioxsx.github.io/noctune/" target="_blank" rel="noopener">Visit Noctune</a>
           </div>
         </div>
         <div class="media media-film">
@@ -141,8 +143,7 @@
           </ul>
           <p class="meta">Tauri 2 · Rust · React · Windows 10 and 11</p>
           <div class="actions">
-            <a class="btn btn-solid" href="https://github.com/Kerioxsx/omnihub/releases/latest" target="_blank" rel="noopener">Download OmniHub</a>
-            <a class="btn btn-ghost" href="https://github.com/Kerioxsx/omnihub" target="_blank" rel="noopener">Read the code</a>
+            <a class="btn btn-solid" href="https://kerioxsx.github.io/omnihub/" target="_blank" rel="noopener">Visit OmniHub</a>
           </div>
         </div>
         <div class="media media-devices">
@@ -167,8 +168,7 @@
           </ul>
           <p class="meta">Vanilla JS PWA · Rust · egui</p>
           <div class="actions">
-            <a class="btn btn-solid" href="https://github.com/Kerioxsx/Piccasso" target="_blank" rel="noopener">View Piccasso</a>
-            <a class="btn btn-ghost" href="https://github.com/Kerioxsx/Piccasso/releases/latest" target="_blank" rel="noopener">Get the PC app</a>
+            <a class="btn btn-solid" href="https://kerioxsx.github.io/Piccasso/" target="_blank" rel="noopener">Visit Piccasso</a>
           </div>
         </div>
         <div class="media media-paper">
@@ -196,8 +196,9 @@
             <li><b>Phase&nbsp;2</b> in progress: live marketplace search</li>
           </ul>
           <p class="meta">Next.js · React Three Fiber · Tauri 2 · FastAPI · pgvector</p>
-          <div class="actions">
-            <a class="btn btn-solid" href="https://github.com/Kerioxsx/mirra" target="_blank" rel="noopener">View Mirra</a>
+          <div class="building">
+            <span class="sticker">In building</span>
+            <span class="building-note">Not released yet.</span>
           </div>
         </div>
         <div class="media media-single">
@@ -235,6 +236,14 @@
           <a class="btn btn-solid btn-lg" href="mailto:keiroxms@gmail.com">Email me</a>
           <a class="btn btn-ghost btn-lg" href="https://github.com/Kerioxsx" rel="me noopener" target="_blank">Follow on GitHub</a>
         </div>
+        <div class="support">
+          <span class="sticker sticker-support" aria-hidden="true">Thank you!</span>
+          <div class="support-copy">
+            <p class="support-title">Like the apps? Support them.</p>
+            <p class="support-text">Every tip goes into building them. Cash App: <b>$SkyTGQ</b></p>
+          </div>
+          <a class="btn btn-solid" href="https://cash.app/$SkyTGQ" target="_blank" rel="noopener">Support on Cash App</a>
+        </div>
       </div>
     </section>
   </main>
@@ -242,12 +251,14 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <p>© 2026 Antonio Bologna</p>
-      <p>Screens are from the apps themselves. Built by hand with Three.js.</p>
+      <p>Screens are from the apps themselves. Built by hand with Three.js and WebGL.</p>
+      <a href="https://cash.app/$SkyTGQ" target="_blank" rel="noopener">Cash App $SkyTGQ</a>
       <a href="#top">Back to top</a>
     </div>
   </footer>
 
   <script type="module" src="assets/js/site.js"></script>
   <script type="module" src="assets/js/scene.js"></script>
+  <script type="module" src="assets/js/wave.js"></script>
 </body>
 </html>
