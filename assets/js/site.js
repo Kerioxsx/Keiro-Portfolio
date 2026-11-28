@@ -8,9 +8,35 @@ const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
 onScroll();
 addEventListener('scroll', onScroll, { passive: true });
 
+// Giant name: split into letters and fit it to the content width exactly.
+const word = document.querySelector('[data-fit]');
+if (word) {
+  if (word.hasAttribute('data-split')) {
+    word.innerHTML = [...word.textContent.trim()].map((ch, i) => `<span class="ch" style="--i:${i}">${ch}</span>`).join('');
+  }
+  const fit = () => {
+    word.style.fontSize = '100px';
+    const box = word.closest('.wrap');
+    const cs = getComputedStyle(box);
+    const target = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const w = word.getBoundingClientRect().width;
+    // fill the width, but never taller than about a third of the screen
+    const byWidth = (100 * target) / w;
+    const byHeight = innerHeight * 0.36 / 0.96;
+    if (w) word.style.fontSize = `${Math.min(byWidth, byHeight).toFixed(2)}px`;
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+}
+
 // Hero enters once on load.
 const enter = document.querySelector('[data-enter]');
-requestAnimationFrame(() => requestAnimationFrame(() => enter && enter.classList.add('is-in')));
+const heroWord = document.querySelector('.hero-word');
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  enter && enter.classList.add('is-in');
+  heroWord && heroWord.classList.add('is-in');
+}));
 
 // Word-highlight moment: words light up as the statement crosses the viewport.
 const statement = document.querySelector('[data-words]');

@@ -10,7 +10,8 @@ if (gl) {
     precision mediump float;
     uniform vec2 uRes;
     uniform float uTime;
-    uniform vec3 uLow, uTop, uPool, uTint, uLine, uGlow;
+    uniform vec3 uLow, uTop, uPool, uTint, uLine, uGlow, uAccent;
+    uniform float uAmt;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
     void main() {
       vec2 uv = gl_FragCoord.xy / uRes;
@@ -33,10 +34,13 @@ if (gl) {
         sheet += (1.0 - smoothstep(0.0, 1.6 * px, d)) * 0.10 + exp(-d * d * 9000.0) * 0.035;
       }
       float edge = smoothstep(0.0, 0.18, x) * smoothstep(1.0, 0.82, x) * 0.6 + 0.4;
-      col += uLine * sheet * edge;
+      // each app's colour washes the backdrop while its chapter is on screen
+      col = mix(col, col * 0.55 + uAccent * 0.16, uAmt * 0.85);
+      col += uAccent * uAmt * 0.10 * (1.0 - uv.y);
+      col += mix(uLine, uAccent * 1.15 + 0.15, uAmt * 0.55) * sheet * edge;
       // soft glow around the sheet
       float g = (uv.y - centre) / (spread * 1.9 + 0.05);
-      col += uGlow * exp(-g * g) * 0.11;
+      col += mix(uGlow, uAccent, uAmt * 0.8) * exp(-g * g) * (0.11 + 0.08 * uAmt);
 
       // faint drifting motes
       vec2 gp = uv * vec2(uRes.x / uRes.y, 1.0) * 22.0 + vec2(t * 0.12, t * 0.03);
@@ -68,6 +72,15 @@ if (gl) {
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uRes = gl.getUniformLocation(prog, 'uRes');
     const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uAccent = gl.getUniformLocation(prog, 'uAccent');
+    const uAmt = gl.getUniformLocation(prog, 'uAmt');
+    const tint = [0, 0, 0, 0];
+    const pushTint = (k) => {
+      const t = window.__storyTint || [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) tint[i] += (t[i] - tint[i]) * k;
+      gl.uniform3f(uAccent, tint[0], tint[1], tint[2]);
+      gl.uniform1f(uAmt, tint[3]);
+    };
 
     // theme palettes, eased between on switch
     const THEMES = {
@@ -102,7 +115,7 @@ if (gl) {
       if (reduced) draw(40);
     };
     const t0 = performance.now();
-    const draw = (t) => { gl.uniform1f(uTime, t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const draw = (t) => { pushTint(0.08); gl.uniform1f(uTime, t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
 
     let raf = 0, last = 0;
     const loop = (now) => {
