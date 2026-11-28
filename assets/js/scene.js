@@ -56,7 +56,9 @@ function start() {
   tilt.add(ring);
   scene.add(tilt);
 
-  const BG = new THREE.Color('#0a1b36');
+  const FOG = { blue: new THREE.Color('#0a1b36'), gold: new THREE.Color('#2a1a07') };
+  const themeName = () => (root.dataset.theme === 'gold' ? 'gold' : 'blue');
+  const BG = FOG[themeName()].clone();
   const uniformsShared = {
     uBg: { value: new THREE.Vector3(BG.r, BG.g, BG.b) },
     uFogNear: { value: 14 },
@@ -309,6 +311,13 @@ function start() {
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : stop(); }).observe(stage);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+
+  addEventListener('themechange', () => {
+    const c = FOG[themeName()];
+    uniformsShared.uBg.value.set(c.r, c.g, c.b);
+    dust.material.color.set(themeName() === 'gold' ? 0xffe2a8 : 0xcfe2ff);
+  });
+  dust.material.color.set(themeName() === 'gold' ? 0xffe2a8 : 0xcfe2ff);
 
   manager.onLoad = () => {
     loadBar?.style.setProperty('--progress', '1');

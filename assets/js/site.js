@@ -65,3 +65,23 @@ document.querySelectorAll('video[data-autoplay]').forEach((video) => {
   }, { threshold: 0.35 }).observe(video);
   sync();
 });
+
+// Blue / gold theme switch, remembered per visitor.
+const toggle = document.querySelector('[data-theme-toggle]');
+const label = document.querySelector('[data-theme-label]');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const applyTheme = (name) => {
+  if (name === 'gold') root.dataset.theme = 'gold'; else delete root.dataset.theme;
+  const gold = name === 'gold';
+  toggle?.setAttribute('aria-pressed', String(gold));
+  toggle?.setAttribute('aria-label', gold ? 'Switch to the blue theme' : 'Switch to the gold theme');
+  if (label) label.textContent = gold ? 'Blue' : 'Gold';
+  themeMeta?.setAttribute('content', gold ? '#120c04' : '#06101f');
+  dispatchEvent(new Event('themechange'));
+};
+applyTheme(root.dataset.theme === 'gold' ? 'gold' : 'blue');
+toggle?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'gold' ? 'blue' : 'gold';
+  applyTheme(next);
+  try { localStorage.setItem('ab-theme', next); } catch (e) {}
+});

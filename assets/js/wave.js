@@ -10,14 +10,15 @@ if (gl) {
     precision mediump float;
     uniform vec2 uRes;
     uniform float uTime;
+    uniform vec3 uLow, uTop, uPool, uTint, uLine, uGlow;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
     void main() {
       vec2 uv = gl_FragCoord.xy / uRes;
       float t = uTime;
       // field: navy at the top, brighter blue low, a teal pool at the bottom left
-      vec3 col = mix(vec3(0.050, 0.150, 0.330), vec3(0.020, 0.050, 0.115), smoothstep(0.0, 1.0, uv.y));
-      col = mix(col, vec3(0.030, 0.210, 0.330), (1.0 - uv.x) * (1.0 - uv.y) * 0.55);
-      col += vec3(0.10, 0.06, 0.20) * uv.x * uv.y * 0.35;
+      vec3 col = mix(uLow, uTop, smoothstep(0.0, 1.0, uv.y));
+      col = mix(col, uPool, (1.0 - uv.x) * (1.0 - uv.y) * 0.55);
+      col += uTint * uv.x * uv.y * 0.35;
 
       // the sheet: lines that converge and spread as it twists
       float x = uv.x;
@@ -32,10 +33,10 @@ if (gl) {
         sheet += (1.0 - smoothstep(0.0, 1.6 * px, d)) * 0.10 + exp(-d * d * 9000.0) * 0.035;
       }
       float edge = smoothstep(0.0, 0.18, x) * smoothstep(1.0, 0.82, x) * 0.6 + 0.4;
-      col += vec3(0.80, 0.90, 1.00) * sheet * edge;
+      col += uLine * sheet * edge;
       // soft glow around the sheet
       float g = (uv.y - centre) / (spread * 1.9 + 0.05);
-      col += vec3(0.45, 0.65, 1.0) * exp(-g * g) * 0.11;
+      col += uGlow * exp(-g * g) * 0.11;
 
       // faint drifting motes
       vec2 gp = uv * vec2(uRes.x / uRes.y, 1.0) * 22.0 + vec2(t * 0.12, t * 0.03);
@@ -44,7 +45,7 @@ if (gl) {
       vec2 off = vec2(hash(cell + 7.1), hash(cell + 3.7)) - 0.5;
       float r = length(fract(gp) - 0.5 - off * 0.6);
       float mote = 1.0 - smoothstep(0.015, 0.06, r);
-      col += vec3(0.85, 0.93, 1.0) * mote * step(0.93, h) * (0.4 + 0.6 * sin(t * 1.1 + h * 50.0) * 0.5 + 0.3) * 0.35;
+      col += uLine * mote * step(0.93, h) * (0.4 + 0.6 * sin(t * 1.1 + h * 50.0) * 0.5 + 0.3) * 0.35;
 
       // grain so the gradient never bands
       col += (hash(gl_FragCoord.xy + t) - 0.5) / 255.0 * 2.0;
@@ -68,6 +69,29 @@ if (gl) {
     const uRes = gl.getUniformLocation(prog, 'uRes');
     const uTime = gl.getUniformLocation(prog, 'uTime');
 
+    // theme palettes, eased between on switch
+    const THEMES = {
+      blue: { uLow: [0.050, 0.150, 0.330], uTop: [0.020, 0.050, 0.115], uPool: [0.030, 0.210, 0.330], uTint: [0.10, 0.06, 0.20], uLine: [0.80, 0.90, 1.00], uGlow: [0.45, 0.65, 1.00] },
+      gold: { uLow: [0.330, 0.200, 0.050], uTop: [0.085, 0.050, 0.015], uPool: [0.360, 0.150, 0.040], uTint: [0.20, 0.10, 0.02], uLine: [1.00, 0.90, 0.70], uGlow: [1.00, 0.70, 0.30] },
+    };
+    const keys = Object.keys(THEMES.blue);
+    const locs = Object.fromEntries(keys.map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const themeName = () => (document.documentElement.dataset.theme === 'gold' ? 'gold' : 'blue');
+    const cur = JSON.parse(JSON.stringify(THEMES[themeName()]));
+    let target = THEMES[themeName()];
+    const pushTheme = (k) => {
+      for (const key of keys) {
+        for (let i = 0; i < 3; i++) cur[key][i] += (target[key][i] - cur[key][i]) * k;
+        gl.uniform3fv(locs[key], cur[key]);
+      }
+    };
+    pushTheme(1);
+    let blendUntil = 0;
+    addEventListener('themechange', () => {
+      target = THEMES[themeName()];
+      if (reduced) { pushTheme(1); draw(40); } else blendUntil = performance.now() + 1200;
+    });
+
     const SCALE = 0.75; // the field is soft; render under native size
     const resize = () => {
       const w = Math.max(1, Math.round(innerWidth * SCALE));
@@ -85,6 +109,7 @@ if (gl) {
       raf = requestAnimationFrame(loop);
       if (now - last < 33) return; // ~30 fps is plenty for a slow drift
       last = now;
+      if (now < blendUntil) pushTheme(0.12); else if (blendUntil) { pushTheme(1); blendUntil = 0; }
       draw((now - t0) / 1000 + 40);
     };
     addEventListener('resize', resize);
